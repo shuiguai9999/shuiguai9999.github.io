@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7F7F4">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="项目展示：AI 划词翻译、本地服务管理中心、StudyOS、个人学习中枢、研究生数学可视化实验台、雨崩山野、KPL 赛事数据工作台与三境漫游。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="项目展示">
+  <meta property="og:description" content="AI 划词翻译、本地服务管理中心，以及学习系统、数学可视化、赛事数据分析与三维漫游等个人项目。">
+  <meta property="og:image" content="assets/translator-poster-2.2.0.jpg">
+  <title>项目展示</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" as="image" href="assets/translator-poster-2.2.0.jpg" fetchpriority="high">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  <link rel="stylesheet" href="styles.css?v=20261128">
+  <script defer src="app.js?v=20261127-v7"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">跳至项目</a>
+
+  <header class="masthead shell">
+    <a class="page-tag" href="#main">个人项目</a>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="films" aria-label="实操演示">
+      <article class="film" id="translation" aria-labelledby="translation-title">
+        <div class="stage">
+          <video
+            id="video-translation"
+            playsinline
+            webkit-playsinline
+            x5-playsinline
+            preload="none"
+            controls
+            poster="assets/translator-poster-2.2.0.jpg"
+            width="1920"
+            height="1080"
+            aria-label="AI 划词翻译演示">
+            <source src="assets/translator-demo-2.2.0.mp4?v=20261126-60fps" type="video/mp4">
+            <a href="assets/translator-demo-2.2.0.mp4?v=20261126-60fps">打开演示视频</a>
+          </video>
+          <button class="stage-overlay" type="button" data-play="video-translation" aria-label="播放 AI 划词翻译演示">
+            <span class="play-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8.5 6.3c0-.8.9-1.3 1.6-.9l9.2 5.7c.7.4.7 1.4 0 1.8l-9.2 5.7c-.7.4-1.6-.1-1.6-.9V6.3Z"/></svg>
+            </span>
+            <span class="duration">0:34</span>
+          </button>
+        </div>
+        <div class="caption-bar">
+          <h1 id="translation-title">AI 划词翻译</h1>
+          <p>划词即译，支持浮窗固定、追问与多套主题。</p>
+        </div>
+      </article>
+
+      <article class="film" id="server-manager" aria-labelledby="server-title">
+        <div class="stage">
+          <video
+            id="video-server"
+            playsinline
+            webkit-playsinline
+            x5-playsinline
+            preload="none"
+            controls
+            poster="assets/server-manager-poster.jpg?v=20261125"
+            width="1920"
+            height="1080"
+            aria-label="本地服务管理中心演示">
+            <source src="assets/local-server-manager-showcase.mp4?v=20261127-schumann" type="video/mp4">
+            <a href="assets/local-server-manager-showcase.mp4?v=20261127-schumann">打开演示视频</a>
+          </video>
+          <button class="stage-overlay" type="button" data-play="video-server" aria-label="播放本地服务管理中心演示">
+            <span class="play-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8.5 6.3c0-.8.9-1.3 1.6-.9l9.2 5.7c.7.4.7 1.4 0 1.8l-9.2 5.7c-.7.4-1.6-.1-1.6-.9V6.3Z"/></svg>
+            </span>
+            <span class="duration">0:33</span>
+          </button>
+        </div>
+        <div class="caption-bar">
+          <h2 id="server-title">本地服务管理中心</h2>
+          <p>统一启停本机项目，查看端口、内存与实时日志。</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="stills" id="more" aria-label="更多项目">
+      <div class="stills-grid">
+        <article class="still" aria-labelledby="studyos-title">
+          <button class="still-trigger" type="button" data-project="studyos">
+            <div class="still-frame still-frame--top-center">
+              <img src="assets/studyos.png?v=20261127-l1notes" width="1568" height="980" loading="lazy" decoding="async" alt="StudyOS L1 零基础直觉基岩图谱、划词圈画与随手笔记栏">
+            </div>
+            <h2 id="studyos-title">StudyOS · 个人学习总站</h2>
+            <p>L1–L5 数理与 AI 知识图谱，支持原文划词圈画与随手笔记联动。</p>
+          </button>
+          <noscript><a class="noscript-link" href="assets/studyos.png?v=20261127-l1notes" target="_blank" rel="noopener">原图 ↗</a></noscript>
+        </article>
+
+        <article class="still" aria-labelledby="hub-title">
+          <button class="still-trigger" type="button" data-project="hub">
+            <div class="still-frame still-frame--top">
+              <img src="assets/hub.png?v=20261127-v28" width="1920" height="1200" loading="lazy" decoding="async" alt="个人学习中枢 v2.8 笔记本界面">
+            </div>
+            <h2 id="hub-title">个人学习中枢</h2>
+            <p>资料、笔记与对话地图收在一个桌面里。</p>
+          </button>
+          <noscript><a class="noscript-link" href="assets/hub.png?v=20261127-v28" target="_blank" rel="noopener">原图 ↗</a></noscript>
+        </article>
+
+        <article class="still" aria-labelledby="mathlab-title">
+          <button class="still-trigger" type="button" data-project="mathlab">
+            <div class="still-frame still-frame--top-center">
+              <img src="assets/math-lab.png?v=20261127" width="1440" height="900" loading="lazy" decoding="async" alt="研究生数学可视化实验台流形曲率三维曲面">
+            </div>
+            <h2 id="mathlab-title">数学可视化实验台</h2>
+            <p>流形曲率、PDE 与复分析交互画布，实时调参观察三维几何形态。</p>
+          </button>
+          <noscript><a class="noscript-link" href="assets/math-lab.png?v=20261127" target="_blank" rel="noopener">原图 ↗</a></noscript>
+        </article>
+
+        <article class="still" aria-labelledby="yubeng-title">
+          <button class="still-trigger" type="button" data-project="yubeng">
+            <div class="still-frame still-frame--center">
+              <img src="assets/yubeng.jpg?v=20261127" width="1361" height="1000" loading="lazy" decoding="async" alt="雨崩山野下雨崩池塘倒影画面">
+            </div>
+            <h2 id="yubeng-title">雨崩山野</h2>
+            <p>按真实地形建出的梅里雪山村落，画面为下雨崩池塘倒影机位。</p>
+          </button>
+          <noscript><a class="noscript-link" href="assets/yubeng.jpg?v=20261127" target="_blank" rel="noopener">原图 ↗</a></noscript>
+        </article>
+
+        <article class="still" aria-labelledby="kpl-title">
+          <button class="still-trigger" type="button" data-project="kpl">
+            <div class="still-frame still-frame--top">
+              <img src="assets/kpl-counter.png?v=20261127" width="1600" height="1000" loading="lazy" decoding="async" alt="KPL 赛事数据工作台英雄反选关系页">
+            </div>
+            <h2 id="kpl-title">KPL 赛事数据工作台</h2>
+            <p>按赛段量化英雄反选与提升倍数，附 95% 区间与胜率对照。</p>
+          </button>
+          <noscript><a class="noscript-link" href="assets/kpl-counter.png?v=20261127" target="_blank" rel="noopener">原图 ↗</a></noscript>
+        </article>
+
+        <article class="still" aria-labelledby="wander-title">
+          <button class="still-trigger" type="button" data-project="wander">
+            <div class="still-frame still-frame--center">
+              <img src="assets/wander.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="三境漫游极光之境画面">
+            </div>
+            <h2 id="wander-title">三境漫游</h2>
+            <p>Blender 建模打造的浏览器三境地图，可步行、骑马或骑摩托。</p>
+          </button>
+          <noscript><a class="noscript-link" href="assets/wander.jpg" target="_blank" rel="noopener">原图 ↗</a></noscript>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <div class="footer-links">
+      <a href="#top">顶部 ↑</a>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
+    <div class="lb-shell">
+      <div class="lb-bar">
+        <h2 id="lb-title"></h2>
+        <div class="lb-actions">
+          <a class="lb-raw" id="lb-raw" href="#" target="_blank" rel="noopener">原图 ↗</a>
+          <button class="lb-close" type="button" id="lb-close" aria-label="关闭">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="lb-media">
+        <img id="lb-img" src="" alt="">
+      </div>
+      <p class="lb-desc" id="lb-desc"></p>
+    </div>
+  </dialog>
+</body>
+</html>

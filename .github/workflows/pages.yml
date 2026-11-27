@@ -1,0 +1,50 @@
+name: Deploy static site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Collect public files
+        run: |
+          mkdir -p public/assets
+          cp index.html styles.css app.js favicon.svg .nojekyll public/
+          cp assets/{studyos,hub,math-lab,kpl-counter}.png public/assets/
+          cp assets/{yubeng,wander,translator-poster-2.2.0,server-manager-poster}.jpg public/assets/
+          cp assets/{translator-demo-2.2.0,local-server-manager-showcase}.mp4 public/assets/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+          include-hidden-files: true
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4
