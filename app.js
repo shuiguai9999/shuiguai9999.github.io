@@ -72,43 +72,6 @@
     });
   });
 
-  // Keep the embedded picture visible until its larger copy has loaded.
-  const previewTargets = Array.from(document.querySelectorAll('[data-preview]'));
-  const fetching = new WeakSet();
-  let observer;
-  function upgradePreview(target) {
-    if (fetching.has(target) || !target.dataset.preview) return;
-    fetching.add(target);
-    const picture = new Image();
-    picture.alt = '';
-    picture.setAttribute('aria-hidden', 'true');
-    picture.className = target.tagName === 'VIDEO' ? 'stage-poster' : 'still-detail';
-    picture.onload = () => {
-      target.insertAdjacentElement('afterend', picture);
-      target.removeAttribute('data-preview');
-      if (observer) observer.unobserve(target);
-      fetching.delete(target);
-    };
-    picture.onerror = () => fetching.delete(target);
-    picture.src = target.dataset.preview;
-  }
-  if ('IntersectionObserver' in window) {
-    observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) upgradePreview(entry.target);
-      });
-    }, { rootMargin: '140px 0px' });
-  }
-  function watchPreviews() {
-    if (observer) observer.disconnect();
-    previewTargets.filter(target => target.dataset.preview).forEach(target => {
-      if (observer) observer.observe(target);
-      else upgradePreview(target);
-    });
-  }
-  watchPreviews();
-  window.addEventListener('online', watchPreviews);
-
   /* Minimal Lightbox */
   const dialog = document.getElementById('lightbox');
   const lbTitle = document.getElementById('lb-title');
@@ -120,6 +83,25 @@
   const lbClose = document.getElementById('lb-close');
   let lastTrigger = null;
   let originalRequest = null;
+
+  document.querySelectorAll('.still-frame img').forEach(img => {
+    const frame = img.parentElement;
+    function showError() {
+      if (frame.querySelector('.image-error')) return;
+      const message = document.createElement('span');
+      message.className = 'image-error';
+      message.textContent = '图片未能加载，点此重试';
+      frame.appendChild(message);
+      img.style.visibility = 'hidden';
+    }
+    img.addEventListener('error', showError);
+    img.addEventListener('load', () => {
+      const message = frame.querySelector('.image-error');
+      if (message) message.remove();
+      img.style.visibility = '';
+    });
+    if (img.complete && img.naturalWidth === 0) showError();
+  });
 
   function loadOriginal(item, retry = false) {
     const original = new Image();
@@ -133,10 +115,12 @@
       lbImg.replaceWith(original);
       lbImg = original;
       lbStatus.textContent = '';
+      const card = lastTrigger && lastTrigger.querySelector('.image-error');
+      if (card) lastTrigger.querySelector('.still-frame img').src = original.src;
     };
     original.onerror = () => {
       if (originalRequest !== original) return;
-      lbStatus.textContent = '原图暂时未能加载，当前显示预览。';
+      lbStatus.textContent = '图片暂时未能加载。';
       lbRetry.hidden = false;
     };
     const url = new URL(item.image, document.baseURI);
@@ -153,12 +137,12 @@
     lastTrigger = triggerEl || null;
     lbTitle.textContent = item.title;
     lbRaw.href = item.image;
-    const preview = triggerEl && triggerEl.querySelector('img[data-image-key]');
-    lbImg.src = preview ? preview.src : item.image;
+    lbImg.hidden = true;
+    lbImg.removeAttribute('src');
     lbImg.alt = item.alt;
     lbDesc.textContent = item.desc;
     dialog.showModal();
-    if (preview && lbRetry && lbStatus) loadOriginal(item);
+    loadOriginal(item, Boolean(triggerEl && triggerEl.querySelector('.image-error')));
   }
 
   document.querySelectorAll('[data-project]').forEach((link) => {

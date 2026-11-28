@@ -162,20 +162,6 @@ img, video {
   display: none;
 }
 
-.stage-poster {
-  display: none;
-}
-
-.js .stage:not(.is-active) .stage-poster {
-  display: block;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  pointer-events: none;
-}
-
 .js .stage:not(.is-active) .stage-overlay {
   position: absolute;
   inset: 0;
@@ -285,14 +271,17 @@ img, video {
   transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.still-detail {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
 .still-frame--top img {
   object-position: left top;
+}
+
+.image-error {
+  display: grid;
+  position: absolute;
+  inset: 0;
+  place-items: center;
+  color: var(--ink-secondary);
+  font-size: .875rem;
 }
 
 .still-frame--top-center img {
@@ -426,6 +415,7 @@ img, video {
 }
 
 .lb-raw[hidden],
+#lb-img[hidden],
 #lb-status:empty {
   display: none;
 }
