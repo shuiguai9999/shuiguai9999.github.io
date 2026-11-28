@@ -72,14 +72,77 @@
     });
   });
 
+  // Keep the embedded picture visible until its larger copy has loaded.
+  const previewTargets = Array.from(document.querySelectorAll('[data-preview]'));
+  const fetching = new WeakSet();
+  let observer;
+  function upgradePreview(target) {
+    if (fetching.has(target) || !target.dataset.preview) return;
+    fetching.add(target);
+    const picture = new Image();
+    picture.alt = '';
+    picture.setAttribute('aria-hidden', 'true');
+    picture.className = target.tagName === 'VIDEO' ? 'stage-poster' : 'still-detail';
+    picture.onload = () => {
+      target.insertAdjacentElement('afterend', picture);
+      target.removeAttribute('data-preview');
+      if (observer) observer.unobserve(target);
+      fetching.delete(target);
+    };
+    picture.onerror = () => fetching.delete(target);
+    picture.src = target.dataset.preview;
+  }
+  if ('IntersectionObserver' in window) {
+    observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) upgradePreview(entry.target);
+      });
+    }, { rootMargin: '140px 0px' });
+  }
+  function watchPreviews() {
+    if (observer) observer.disconnect();
+    previewTargets.filter(target => target.dataset.preview).forEach(target => {
+      if (observer) observer.observe(target);
+      else upgradePreview(target);
+    });
+  }
+  watchPreviews();
+  window.addEventListener('online', watchPreviews);
+
   /* Minimal Lightbox */
   const dialog = document.getElementById('lightbox');
   const lbTitle = document.getElementById('lb-title');
   const lbRaw = document.getElementById('lb-raw');
-  const lbImg = document.getElementById('lb-img');
+  let lbImg = document.getElementById('lb-img');
+  const lbStatus = document.getElementById('lb-status');
+  const lbRetry = document.getElementById('lb-retry');
   const lbDesc = document.getElementById('lb-desc');
   const lbClose = document.getElementById('lb-close');
   let lastTrigger = null;
+  let originalRequest = null;
+
+  function loadOriginal(item, retry = false) {
+    const original = new Image();
+    originalRequest = original;
+    lbRetry.hidden = true;
+    lbStatus.textContent = '正在加载原图…';
+    original.alt = item.alt;
+    original.onload = () => {
+      if (originalRequest !== original) return;
+      original.id = 'lb-img';
+      lbImg.replaceWith(original);
+      lbImg = original;
+      lbStatus.textContent = '';
+    };
+    original.onerror = () => {
+      if (originalRequest !== original) return;
+      lbStatus.textContent = '原图暂时未能加载，当前显示预览。';
+      lbRetry.hidden = false;
+    };
+    const url = new URL(item.image, document.baseURI);
+    if (retry) url.searchParams.set('retry', Date.now());
+    original.src = url.href;
+  }
 
   function openStill(id, triggerEl) {
     const item = STILLS[id];
@@ -90,28 +153,44 @@
     lastTrigger = triggerEl || null;
     lbTitle.textContent = item.title;
     lbRaw.href = item.image;
-    lbImg.src = item.image;
+    const preview = triggerEl && triggerEl.querySelector('img[data-image-key]');
+    lbImg.src = preview ? preview.src : item.image;
     lbImg.alt = item.alt;
     lbDesc.textContent = item.desc;
     dialog.showModal();
+    if (preview && lbRetry && lbStatus) loadOriginal(item);
   }
 
-  document.querySelectorAll('[data-project]').forEach((btn) => {
-    btn.addEventListener('click', () => openStill(btn.dataset.project, btn));
+  document.querySelectorAll('[data-project]').forEach((link) => {
+    if ((!dialog || typeof dialog.showModal !== 'function') && link.tagName === 'A') return;
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openStill(link.dataset.project, link);
+    });
   });
 
   if (dialog) {
+    if (lbRetry) {
+      lbRetry.addEventListener('click', () => {
+        if (lastTrigger) loadOriginal(STILLS[lastTrigger.dataset.project], true);
+      });
+    }
     lbClose.addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', (event) => {
       if (event.target === dialog) dialog.close();
     });
     dialog.addEventListener('close', () => {
+      if (dialog.open) return;
+      originalRequest = null;
       if (lastTrigger && typeof lastTrigger.focus === 'function') {
         lastTrigger.focus();
       }
     });
   }
 
+  document.documentElement.classList.replace('no-js', 'js');
   const initial = new URLSearchParams(window.location.search).get('project');
   if (initial && STILLS[initial]) {
     openStill(initial, document.querySelector(`[data-project="${initial}"]`));

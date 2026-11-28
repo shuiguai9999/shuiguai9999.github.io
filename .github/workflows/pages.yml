@@ -25,10 +25,11 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Collect public files
         run: |
-          mkdir -p public/assets
+          mkdir -p public/assets/preview
           cp index.html styles.css app.js favicon.svg .nojekyll public/
           cp assets/{studyos,hub,math-lab,kpl-counter}.png public/assets/
           cp assets/{avatar,yubeng,wander,translator-poster-2.2.0,server-manager-poster}.jpg public/assets/
+          cp assets/preview/{studyos,hub,math-lab,yubeng,kpl-counter,wander,translator-poster-2.2.0,server-manager-poster}.jpg public/assets/preview/
           cp assets/{translator-demo-2.2.0,local-server-manager-showcase}.mp4 public/assets/
       - uses: actions/upload-pages-artifact@v4
         with:
